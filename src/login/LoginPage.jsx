@@ -223,6 +223,9 @@ const LoginPage = (props) => {
           messageType={activationMsgType}
         />
         {showResetPasswordSuccessBanner && <ResetPasswordSuccess />}
+        <div className="mt-4 mb-3 h4">
+          Lokaler Login (nur für Administratoren)
+        </div>
         <Form id="sign-in-form" name="sign-in-form">
           <ThirdPartyAuth
             currentProvider={currentProvider}
