@@ -231,6 +231,9 @@ const LoginPage = (props) => {
           thirdPartyAuthApiStatus={thirdPartyAuthApiStatus}
           isLoginPage
         />
+        <div className="mt-4 mb-3 h4">
+          Lokaler Login (nur für Administratoren)
+        </div>
         <Form id="sign-in-form" name="sign-in-form">
           <FormGroup
             name="emailOrUsername"
