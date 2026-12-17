@@ -1,7 +1,7 @@
 import { Provider } from 'react-redux';
 
 import { getConfig, mergeConfig } from '@edx/frontend-platform';
-import { sendPageEvent, sendTrackEvent } from '@edx/frontend-platform/analytics';
+import { sendPageEvent } from '@edx/frontend-platform/analytics';
 import { IntlProvider } from '@edx/frontend-platform/i18n';
 import {
   fireEvent, render, screen, waitFor,
@@ -248,15 +248,6 @@ describe('LoginPage', () => {
     expect(screen.getByText(
       'pending',
     ).textContent).toEqual('pending');
-  });
-
-  it('should show forgot password link', () => {
-    render(reduxWrapper(<LoginPage {...props} />));
-
-    expect(screen.getByText(
-      'Forgot password',
-      { selector: '#forgot-password' },
-    ).textContent).toEqual('Forgot password');
   });
 
   it('should show single sign on provider button', () => {
@@ -781,16 +772,6 @@ describe('LoginPage', () => {
         },
       },
     ));
-  });
-
-  it('should send track event when forgot password link is clicked', () => {
-    render(reduxWrapper(<LoginPage {...props} />));
-    fireEvent.click(screen.getByText(
-      'Forgot password',
-      { selector: '#forgot-password' },
-    ));
-
-    expect(sendTrackEvent).toHaveBeenCalledWith('edx.bi.password-reset_form.toggled', { category: 'user-engagement' });
   });
 
   it('should backup the login form state when shouldBackupState is true', () => {
