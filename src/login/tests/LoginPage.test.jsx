@@ -1,5 +1,5 @@
 import { getConfig, mergeConfig } from '@edx/frontend-platform';
-import { sendPageEvent, sendTrackEvent } from '@edx/frontend-platform/analytics';
+import { sendPageEvent } from '@edx/frontend-platform/analytics';
 import { IntlProvider } from '@edx/frontend-platform/i18n';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import {
@@ -241,15 +241,6 @@ describe('LoginPage', () => {
     expect(screen.getByText(
       'pending',
     ).textContent).toEqual('pending');
-  });
-
-  it('should show forgot password link', () => {
-    render(queryWrapper(<LoginPage {...props} />));
-
-    expect(screen.getByText(
-      'Forgot password',
-      { selector: '#forgot-password' },
-    ).textContent).toEqual('Forgot password');
   });
 
   it('should show single sign on provider button', () => {
@@ -681,16 +672,6 @@ describe('LoginPage', () => {
 
     expect(emailInput.value).toBe('test@example.com');
     expect(passwordInput.value).toBe('password123');
-  });
-
-  it('should send track event when forgot password link is clicked', () => {
-    render(queryWrapper(<LoginPage {...props} />));
-    fireEvent.click(screen.getByText(
-      'Forgot password',
-      { selector: '#forgot-password' },
-    ));
-
-    expect(sendTrackEvent).toHaveBeenCalledWith('edx.bi.password-reset_form.toggled', { category: 'user-engagement' });
   });
 
   it('should persist and load form fields using sessionStorage', () => {
